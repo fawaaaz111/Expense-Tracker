@@ -2,7 +2,7 @@
   <Header />
   <div class="container">
     <Balance :total="total"/>
-    <IncomeExpense />
+    <IncomeExpense :income="income" :expense="expense"/>
     <TransactionList :transactions="transactions"/>
     <AddTransaction />
   </div>
@@ -18,7 +18,7 @@ import IncomeExpense from './components/IncomeExpense.vue';
 import TransactionList from './components/TransactionList.vue';
 import AddTransaction from './components/AddTransaction.vue';
 
-
+// Get List
  const transactions=  ref([
       // Example transactions
       { id: 1, text: 'Cash', amount: -400 },
@@ -29,7 +29,24 @@ import AddTransaction from './components/AddTransaction.vue';
     ]
   )
 
+// Get Total
 const total = computed(() => {
   return transactions.value.reduce((acc, transaction) => acc + transaction.amount, 0);
+});
+
+// Get Income
+const income = computed(() => {
+  return transactions.value
+    .filter(transaction => transaction.amount > 0)
+    .reduce((acc, transaction) => acc + transaction.amount, 0)
+    .toFixed(2);
+});
+
+// Get Expense
+const expense = computed(() => {
+  return transactions.value
+    .filter(transaction => transaction.amount < 0)
+    .reduce((acc, transaction) => acc + transaction.amount, 0)
+    .toFixed(2);
 });
 </script> 
