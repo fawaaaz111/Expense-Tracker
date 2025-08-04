@@ -1,7 +1,7 @@
 <template>
   <Header />
   <div class="container">
-    <Balance />
+    <Balance :total="total"/>
     <IncomeExpense />
     <TransactionList :transactions="transactions"/>
     <AddTransaction />
@@ -10,7 +10,7 @@
 
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 
 import Header from './components/Header.vue';
 import Balance from './components/Balance.vue';
@@ -25,7 +25,11 @@ import AddTransaction from './components/AddTransaction.vue';
       { id: 2, text: 'Paycheck', amount: 800 },
       { id: 3, text: 'Book', amount: -20 },
       { id: 4, text: 'Food', amount: -50 },
-      { id: 5, text: 'Salary', amount: 1500 },
+      { id: 5, text: 'Salary', amount: 10 },
     ]
   )
+
+const total = computed(() => {
+  return transactions.value.reduce((acc, transaction) => acc + transaction.amount, 0);
+});
 </script> 
