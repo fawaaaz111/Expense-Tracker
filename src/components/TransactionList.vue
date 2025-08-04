@@ -15,13 +15,13 @@
 
 <script setup>
 
-  const transactions=  [
-      // Example transactions
-      { id: 1, text: 'Cash', amount: -400 },
-      { id: 2, text: 'Paycheck', amount: 800 },
-      { id: 3, text: 'Book', amount: -20 },
-      { id: 4, text: 'Food', amount: -50 },
-      { id: 5, text: 'Salary', amount: 1500 },
-    ]
+import { defineProps } from 'vue';
+
+const props = defineProps({
+  transactions: {
+    type: Array,
+    required: true
+  }
+});
 
 </script>
