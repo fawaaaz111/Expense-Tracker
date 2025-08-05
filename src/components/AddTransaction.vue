@@ -24,6 +24,8 @@ const text = ref('');
 const amount = ref(0);
 const toast = useToast();
 
+const emit = defineEmits(['transactionSubmitted']);
+
 const onSubmit = () => {
   if (!text.value || !amount.value) {
     toast.error('Please add text and amount');
@@ -31,7 +33,12 @@ const onSubmit = () => {
   }
 
 
-  console.log(`Text: ${text.value}, Amount: ${amount.value}`);
+  const transactionData = {
+    text: text.value,
+    amount: parseFloat(amount.value),
+  };
+
+  emit('transactionSubmitted', transactionData);
 
   text.value = '';
   amount.value = 0;
