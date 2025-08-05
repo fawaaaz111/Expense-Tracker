@@ -42,7 +42,6 @@ const onSubmit = () => {
 
   text.value = '';
   amount.value = 0;
-  toast.success('Transaction added successfully');
 }
 
 </script>

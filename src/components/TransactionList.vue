@@ -8,7 +8,7 @@
         >
           {{ transaction.text}} 
           <span>${{ transaction.amount}}</span>
-          <button class="delete-btn">x</button>
+          <button @click="deleteTransaction(transaction.id)" class="delete-btn">x</button>
         </li>
       </ul>
 </template>
@@ -23,5 +23,13 @@ const props = defineProps({
     required: true
   }
 });
+
+// Delete transaction
+const emit = defineEmits(['transactionDeleted']);
+const deleteTransaction = (id) => {
+  emit('transactionDeleted', id);
+  // Optionally, you can show a toast notification here
+  // toast.success('Transaction deleted successfully');
+}
 
 </script>

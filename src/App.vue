@@ -3,7 +3,10 @@
   <div class="container">
     <Balance :total="+total"/>
     <IncomeExpense :income="+income" :expense="+expense"/>
-    <TransactionList :transactions="transactions"/>
+    <TransactionList 
+      :transactions="transactions"
+      @transactionDeleted="handleTransactionDeleted"
+    />
     <AddTransaction @transactionSubmitted="handleTransactionSubmitted"/>
   </div>
 </template>
@@ -17,6 +20,9 @@ import Balance from './components/Balance.vue';
 import IncomeExpense from './components/IncomeExpense.vue';
 import TransactionList from './components/TransactionList.vue';
 import AddTransaction from './components/AddTransaction.vue';
+
+import { useToast } from 'vue-toastification';
+const toast = useToast();
 
 // Get List
  const transactions=  ref([
@@ -56,5 +62,13 @@ const handleTransactionSubmitted = (transactionData) => {
     id: transactions.value.length + 1, // Simple ID generation
     ...transactionData
   });
+
+  toast.success('Transaction added successfully');
+}
+
+// Delete transaction
+const handleTransactionDeleted = (id) => {
+  transactions.value = transactions.value.filter(transaction => transaction.id !== id);
+  toast.success('Transaction deleted successfully');
 }
 </script> 
