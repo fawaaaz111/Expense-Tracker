@@ -13,7 +13,7 @@
 
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 
 import Header from './components/Header.vue';
 import Balance from './components/Balance.vue';
@@ -24,14 +24,22 @@ import AddTransaction from './components/AddTransaction.vue';
 import { useToast } from 'vue-toastification';
 const toast = useToast();
 
+onMounted(() => {
+  const savedTransactions = localStorage.getItem('transactions');
+  if (savedTransactions) {
+    transactions.value = JSON.parse(savedTransactions);
+  }
+
+  toast.info('Welcome to the Expense Tracker!');
+});
 // Get List
  const transactions=  ref([
       // Example transactions
-      { id: 1, text: 'Cash', amount: -400 },
-      { id: 2, text: 'Paycheck', amount: 800 },
-      { id: 3, text: 'Book', amount: -20 },
-      { id: 4, text: 'Food', amount: -50 },
-      { id: 5, text: 'Salary', amount: 10 },
+      // { id: 1, text: 'Cash', amount: -400 },
+      // { id: 2, text: 'Paycheck', amount: 800 },
+      // { id: 3, text: 'Book', amount: -20 },
+      // { id: 4, text: 'Food', amount: -50 },
+      // { id: 5, text: 'Salary', amount: 10 },
     ]
   )
 
@@ -63,12 +71,20 @@ const handleTransactionSubmitted = (transactionData) => {
     ...transactionData
   });
 
+  saveTransactionsToLocalStorage();
   toast.success('Transaction added successfully');
 }
 
 // Delete transaction
 const handleTransactionDeleted = (id) => {
   transactions.value = transactions.value.filter(transaction => transaction.id !== id);
+
+  saveTransactionsToLocalStorage();
   toast.success('Transaction deleted successfully');
+}
+
+// Save to localStorage
+const saveTransactionsToLocalStorage = () => {
+    localStorage.setItem('transactions', JSON.stringify(transactions.value));
 }
 </script> 
